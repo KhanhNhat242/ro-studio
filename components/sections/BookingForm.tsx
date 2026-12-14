@@ -17,9 +17,11 @@ type Fields = {
   name: string;
   phone: string;
   note: string;
+  /** Đồng ý để Rô liên hệ xác nhận lịch (bắt buộc) */
+  consent: boolean;
 };
 
-const EMPTY: Fields = { branch: "", pkg: "", date: "", slot: "", people: "", name: "", phone: "", note: "" };
+const EMPTY: Fields = { branch: "", pkg: "", date: "", slot: "", people: "", name: "", phone: "", note: "", consent: false };
 
 const noop = () => () => {};
 const todayISO = () => {
@@ -40,6 +42,7 @@ function validate(f: Fields, today: string) {
   if (!f.people || !Number.isInteger(n) || n < 1 || n > 50) e.people = "Số người từ 1 đến 50";
   if (f.name.trim().length < 2) e.name = "Vui lòng nhập họ tên";
   if (!PHONE_RE.test(f.phone.replace(/[\s.-]/g, ""))) e.phone = "Số điện thoại chưa đúng (10 số, VD: 0985 329 226)";
+  if (!f.consent) e.consent = bookingSection.consentError;
   return e;
 }
 
@@ -66,7 +69,7 @@ export default function BookingForm() {
     return () => window.removeEventListener(SELECT_PACKAGE_EVENT, onSelect);
   }, []);
 
-  const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
+  const set = (k: Exclude<keyof Fields, "consent">) => (e: { target: { value: string } }) => {
     setF((prev) => ({ ...prev, [k]: e.target.value }));
     if (errors[k]) setErrors((prev) => ({ ...prev, [k]: undefined }));
   };
@@ -379,13 +382,40 @@ export default function BookingForm() {
               </div>
 
               <div className="sm:col-span-2">
+                <label className="flex cursor-pointer items-start gap-3 text-[0.9375rem] leading-snug text-ink">
+                  <span className="relative mt-px flex size-6 shrink-0">
+                    <input
+                      {...a11y("consent")}
+                      type="checkbox"
+                      checked={f.consent}
+                      onChange={(e) => {
+                        const consent = e.target.checked;
+                        setF((prev) => ({ ...prev, consent }));
+                        if (consent && errors.consent) setErrors((prev) => ({ ...prev, consent: undefined }));
+                      }}
+                      className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                    />
+                    <span
+                      aria-hidden
+                      className={`flex size-6 items-center justify-center rounded-lg border-2 bg-white text-transparent transition-colors peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 ${
+                        errors.consent ? "border-accent" : "border-field"
+                      }`}
+                    >
+                      <CheckIcon width={14} height={14} strokeWidth={3} />
+                    </span>
+                  </span>
+                  <span>{nb(bookingSection.consent)}</span>
+                </label>
+                {err("consent")}
+              </div>
+
+              <div className="sm:col-span-2">
                 <button
                   type="submit"
                   className="inline-flex h-14 w-full items-center justify-center rounded-full bg-accent text-base font-semibold text-white shadow-[0_14px_30px_-14px_color-mix(in_srgb,var(--color-accent)_80%,transparent)] transition-colors hover:bg-accent-dark"
                 >
                   {bookingSection.submit}
                 </button>
-                <p className="mt-3 text-center text-xs text-muted">{nb(bookingSection.privacy)}</p>
               </div>
             </form>
           )}

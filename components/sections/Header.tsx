@@ -17,11 +17,25 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Menu mobile mở: phủ kín màn hình dưới header + khoá cuộn trang; Esc hoặc chuyển sang desktop thì đóng
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onDesktop = () => desktop.matches && setOpen(false);
+    // Chỉ chặn cuộn ở html: ghim body (position: fixed) hay overflow trên body đều làm header sticky trôi khỏi màn hình
+    const root = document.documentElement;
+    const prev = { html: root.style.overflow, overscroll: root.style.overscrollBehavior };
+    root.style.overflow = "hidden";
+    root.style.overscrollBehavior = "none";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      root.style.overflow = prev.html;
+      root.style.overscrollBehavior = prev.overscroll;
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, [open]);
 
   return (
@@ -77,15 +91,18 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+      {/* Menu mobile — mở ra cao hết phần màn hình còn lại dưới header */}
       <div
         id="mobile-menu"
-        className={`grid overflow-hidden border-t border-white/10 bg-brand transition-[grid-template-rows] duration-300 lg:hidden ${
+        className={`grid overflow-hidden border-t border-white/10 bg-brand transition-[grid-template-rows] duration-300 motion-reduce:transition-none lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr] border-transparent"
         }`}
       >
         <div className="min-h-0">
-          <nav aria-label="Điều hướng di động" className="container-x py-3">
+          <nav
+            aria-label="Điều hướng di động"
+            className="container-x flex h-[calc(100dvh-var(--header-h))] flex-col overflow-y-auto overscroll-contain pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+          >
             <ul>
               {nav.map((item) => (
                 <li key={item.href}>
@@ -103,7 +120,7 @@ export default function Header() {
             <a
               href={contact.phoneHref}
               tabIndex={open ? 0 : -1}
-              className="mt-2 mb-2 flex items-center justify-center gap-2 rounded-full border border-white/30 py-3 text-base font-semibold"
+              className="mt-auto flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/30 py-3 text-base font-semibold"
             >
               <PhoneIcon width={18} height={18} />
               Gọi {contact.phoneDisplay}

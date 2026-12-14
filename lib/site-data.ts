@@ -4,12 +4,10 @@
  */
 import type { StaticImageData } from "next/image";
 
-import heroFamily from "@/public/images/hero/gia-dinh-ao-dai.webp";
-import heroBaby from "@/public/images/hero/be-sinh-nhat.webp";
+import heroFamily from "@/public/images/hero/gia-dinh-4-nguoi.webp";
 import svcBe from "@/public/images/services/be-thoi-noi.webp";
 import svcGiaDinhBe from "@/public/images/services/gia-dinh-be.webp";
 import svcPhongDai from "@/public/images/services/phong-dai-gia-dinh.webp";
-import svcCaNhan from "@/public/images/services/ca-nhan.webp";
 import svcKhac from "@/public/images/services/khac.webp";
 import uspPhoto from "@/public/images/sections/usp.webp";
 import bookingPhoto from "@/public/images/sections/dat-lich.webp";
@@ -172,6 +170,13 @@ export const seasonalPromo = {
   titleShort: "Concept Noel đã lên kệ – giữ lịch sớm nhé!",
   message: "Phông Noel ấm áp cho bé và cả nhà, trang phục có sẵn – nhắn Rô để chọn ngày chụp.",
   cta: "Giữ lịch ngay",
+  /** Section ưu đãi riêng (giữa hero và Dịch vụ) */
+  sectionTitle: "Mùa Noel ở Rô Studio",
+  /** Thẻ thứ 2: liên hệ giữ lịch */
+  contactTitle: "Giữ lịch chụp",
+  contactLead: "Nhắn Zalo hoặc gọi Rô",
+  contactAria: "Nhắn Zalo Rô Studio để giữ lịch chụp concept Noel",
+  areas: "3 cơ sở Đà Nẵng – Quảng Nam",
 };
 
 /* ------------------------------------------------------------------ */
@@ -185,10 +190,13 @@ export const hero = {
   lead: "Trang phục tone-sur-tone cho cả nhà, ekip hướng dẫn tạo dáng và gói chụp rõ ràng từ 499K – Rô lưu giữ khoảnh khắc ấm áp nhất của gia đình bạn.",
   followersBadge: "người theo dõi trên Facebook",
   primaryCta: "Đặt lịch ngay",
+  /** Khối trắng bên phải hero: tiêu đề lớn + danh sách 5 dịch vụ (lấy từ `services`) */
+  panelTitle: "Đặt lịch chụp cho cả nhà",
+  panelPricePrefix: "Gói chụp từ",
+  panelPrice: "499K",
+  panelCta: "Xem bảng giá",
   image: heroFamily,
-  imageAlt: "Đại gia đình nhiều thế hệ mặc áo dài trắng kem tone-sur-tone chụp tại Rô Studio",
-  inset: heroBaby,
-  insetAlt: "Bé gái váy nhung đỏ đội vương miện số 4 mừng sinh nhật bên bánh kem",
+  imageAlt: "Gia đình bốn người mặc áo dài kem tone-sur-tone, hai bé cầm bao lì xì bên cành đào tại Rô Studio",
 };
 
 /* ------------------------------------------------------------------ */
@@ -198,6 +206,8 @@ export const hero = {
 export const servicesSection = {
   title: "5 dịch vụ chụp ảnh cho cả nhà",
   lead: "Từ cột mốc đầu đời của bé đến bức ảnh đại gia đình – Rô có concept cho mọi dịp.",
+  cta: "Đặt lịch",
+  hotlineLabel: "Gọi đặt lịch:",
 };
 
 export const services: {
@@ -206,6 +216,9 @@ export const services: {
   desc: string;
   image: StaticImageData;
   alt: string;
+  /** Ảnh có chủ thể lệch trái: ở carousel Dịch vụ giữ trọn khung hình, căn mép phải (phần trống lấp bằng chính ảnh làm mờ)
+   *  để đường cắt chéo bên trái ảnh lớn không cắt vào mặt */
+  fit?: "contain-right";
 }[] = [
   {
     id: "be-thoi-noi",
@@ -232,8 +245,8 @@ export const services: {
     id: "ca-nhan",
     title: "Chụp ảnh cá nhân",
     desc: "10 ảnh chỉnh, tặng makeup beauty – bộ ảnh chân dung tự tin, rạng rỡ cho riêng bạn.",
-    image: svcCaNhan,
-    alt: "Cô gái váy cúp ngực trắng cầm bó hoa hồng đỏ",
+    image: cn07,
+    alt: "Cô gái áo dài hồng đứng cạnh bức tường trắng phủ dây leo",
   },
   {
     id: "khac",
@@ -253,22 +266,22 @@ export const whySection = {
   lead: "Rô chuẩn bị sẵn mọi thứ để buổi chụp của cả nhà nhẹ nhàng, vui vẻ và có ảnh đẹp mang về.",
   image: uspPhoto,
   imageAlt: "Đại gia đình áo dài kem quây quần bên mâm ngũ quả, lá dong trên chiếu đỏ",
-  followersLabel: "người theo dõi Fanpage",
-  /** Ô lớn nhất của lưới bento = USP #1 [PHIẾU] */
+  /** Thẻ đầu tiên của chồng thẻ = USP #1 [PHIẾU] */
   headline: hero.title,
+  /** Nhãn ngắn của thẻ USP #1 trong danh sách điều hướng bên trái */
+  headlineShort: "Phim trường gia đình & em bé",
   headlineLead: "Bối cảnh gia đình, em bé, thôi nôi đã dựng sẵn – cả nhà chỉ cần đến và lên hình.",
   cta: "Đặt lịch ngay",
 };
 
 export type UspIcon = "pin" | "tag" | "infinity" | "image" | "shirt" | "camera";
 
-export const usps: { icon: UspIcon; title: string; desc: string }[] = [
-  { icon: "pin", title: "3 cơ sở gần nhà", desc: "2 cơ sở Đà Nẵng, 1 cơ sở Quảng Nam – bố mẹ chọn nơi gần nhà nhất." },
-  { icon: "tag", title: "Giá rõ ràng, dễ chọn", desc: "Ba gói 499K, 699K, 999K ghi rõ quyền lợi, bố mẹ biết trước mình nhận gì." },
-  { icon: "infinity", title: "Không giới hạn file gốc", desc: "Chụp bao nhiêu nhận bấy nhiêu, Rô gửi lại toàn bộ file gốc không giới hạn." },
-  { icon: "image", title: "Tặng toàn bộ file resize", desc: "Toàn bộ file gốc được resize gọn nhẹ, tiện đăng mạng xã hội và lưu giữ lâu dài." },
-  { icon: "shirt", title: "Trang phục cho cả nhà", desc: "Vest, váy, giày, phụ kiện đều có sẵn – cả nhà chỉ cần đến và lên hình." },
-  { icon: "camera", title: "Ekip hướng dẫn tạo dáng", desc: "Không quen đứng trước ống kính? Ekip Rô hướng dẫn từng tư thế tự nhiên cho cả nhà." },
+/** 4 USP = 4 thẻ sau USP #1 trong chồng thẻ cuộn (gộp "file gốc" + "file resize"; "Giá rõ ràng" đã có ở Bảng giá). Ảnh lấy từ gallery của Rô (cùng alt) */
+export const usps: { icon: UspIcon; title: string; desc: string; image: StaticImageData; alt: string }[] = [
+  { icon: "pin", title: "3 cơ sở gần nhà", desc: "2 cơ sở Đà Nẵng, 1 cơ sở Quảng Nam – bố mẹ chọn nơi gần nhà nhất.", image: gd01, alt: "Gia đình 4 người áo dài kem bên cành đào" },
+  { icon: "infinity", title: "Không giới hạn file gốc", desc: "Chụp bao nhiêu nhận bấy nhiêu file gốc, kèm toàn bộ file resize gọn nhẹ tiện đăng mạng xã hội và lưu giữ lâu dài.", image: gd03, alt: "Đại gia đình áo dài đỏ trên phông xanh rêu" },
+  { icon: "shirt", title: "Trang phục cho cả nhà", desc: "Vest, váy, giày, phụ kiện đều có sẵn – cả nhà chỉ cần đến và lên hình.", image: be01, alt: "Bé trai mặc yếm kaki ngồi trên bậc gỗ phông cây xanh" },
+  { icon: "camera", title: "Ekip hướng dẫn tạo dáng", desc: "Không quen đứng trước ống kính? Ekip Rô hướng dẫn từng tư thế tự nhiên cho cả nhà.", image: gd04, alt: "Mẹ váy trắng nắm tay con gái váy công chúa" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -277,7 +290,6 @@ export const usps: { icon: UspIcon; title: string; desc: string }[] = [
 
 export const pricingSection = {
   title: "Bảng giá rõ ràng, dễ chọn",
-  lead: "Ba gói chụp trọn gói, giá công khai – chọn gói phù hợp rồi đặt lịch chỉ trong một phút.",
   cta: "Đặt lịch gói này",
   contactCta: "Nhận báo giá",
   contactPrice: "Liên hệ",
@@ -295,10 +307,10 @@ export type GalleryImage = { src: StaticImageData; alt: string };
 
 export const gallerySection = {
   title: "Khoảnh khắc thật tại Rô Studio",
-  lead: "Ảnh do Rô chụp cho khách – chọn nhóm dịch vụ để xem concept bố mẹ yêu thích.",
   emptyTitle: "Album đang được Rô cập nhật",
   emptyText: "Nhắn Zalo để Rô gửi bố mẹ ảnh mẫu mới nhất của nhóm dịch vụ này.",
   emptyCta: "Xem ảnh mẫu qua Zalo",
+  more: "Xem thêm ảnh",
 };
 
 export const galleryGroups: { id: GalleryGroupId; label: string; images: GalleryImage[] }[] = [
@@ -374,8 +386,8 @@ export const galleryGroups: { id: GalleryGroupId; label: string; images: Gallery
       { src: bau05, alt: "Mẹ bầu ngồi ghế, chồng đứng sau cầm ảnh siêu âm" },
     ],
   },
-  // TODO(REQ-gallery-doanh-nhan): chưa có ảnh doanh nhân — chờ tải từ Drive
-  { id: "doanh-nhan", label: "Doanh nhân", images: [] },
+  // TODO(REQ-gallery-doanh-nhan): tab "Doanh nhân" đang ẩn (chưa có ảnh) — khi có ảnh thì thêm lại:
+  // { id: "doanh-nhan", label: "Doanh nhân", images: [...] },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -384,7 +396,10 @@ export const galleryGroups: { id: GalleryGroupId; label: string; images: Gallery
 
 export const testimonialsSection = {
   title: "Bố mẹ nói gì về Rô",
-  sampleBadge: "Nội dung minh hoạ",
+  /** Chữ viết tay ngắn đặt chồng dưới tiêu đề */
+  script: "Cảm nhận",
+  /** Ghi chú duy nhất khi còn feedback mẫu (isSample) — TODO(REQ-F7): bỏ khi có feedback thật */
+  sampleNote: "Nội dung minh hoạ – Rô sẽ thay bằng cảm nhận thật từ Fanpage.",
 };
 
 // TODO(REQ-F7): thay bằng feedback thật từ Fanpage (Q-5). Không gán cho tên người thật.
@@ -440,6 +455,9 @@ export const bookingSection = {
     "Bố mẹ bấm nút bên dưới để nhắn Zalo cho Rô kèm ngày chụp, gói chụp và số người để Rô giữ lịch nhé.",
   successCta: "Nhắn Zalo để xác nhận nhanh",
   privacy: "Rô chỉ dùng thông tin này để liên hệ xác nhận lịch chụp.",
+  /** Ô đồng ý (bắt buộc) trước khi gửi form */
+  consent: "Tôi đồng ý để Rô Studio liên hệ xác nhận lịch; thông tin được bảo mật.",
+  consentError: "Bố mẹ tick đồng ý để Rô liên hệ xác nhận lịch nhé",
   resetCta: "Đặt lịch khác",
 };
 

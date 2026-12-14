@@ -47,7 +47,7 @@ Website demo đặt lịch chụp ảnh cho **Rô Studio** (Đà Nẵng – Qu�
 - Mỗi section phải có đường dẫn tới hành động: Đặt lịch, Gọi, Zalo hoặc Messenger.
 - Nút liên hệ nổi (Gọi / Zalo / Messenger) có mặt trên mọi trang và không che nút gửi form trên mobile.
 - Nút "Đặt lịch gói này" trên thẻ giá phải cuộn tới form và điền sẵn gói.
-- Form đặt lịch tối thiểu gồm: cơ sở, gói chụp, ngày giờ, số người, họ tên, SĐT. Validate SĐT Việt Nam; không cho chọn ngày quá khứ; thông báo lỗi bằng tiếng Việt.
+- Form đặt lịch / nhận tư vấn tối thiểu gồm: cơ sở, gói chụp, ngày giờ, số người, họ tên, SĐT và **ô đồng ý bắt buộc** "Tôi đồng ý để Rô Studio liên hệ xác nhận lịch; thông tin được bảo mật." (chưa tick thì không gửi). Validate SĐT Việt Nam; không cho chọn ngày quá khứ; thông báo lỗi bằng tiếng Việt.
 - Khi chưa có backend nhận form: không hiển thị như thể đã lưu thành công thật — ghi `TODO(REQ-F1-backend)` và đưa khách sang Zalo để xác nhận.
 
 ## 6. Kỹ thuật

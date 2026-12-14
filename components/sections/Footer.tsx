@@ -6,8 +6,8 @@ import { nb } from "@/lib/text";
 export default function Footer() {
   return (
     <footer className="bg-brand-dark pt-11 pb-24 text-white lg:pt-14 lg:pb-14">
-      <div className="container-x grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:gap-12">
-        <div>
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:gap-12">
+        <div className="col-span-2 md:col-span-1">
           <Logo className="h-11 w-auto" />
           <p className="measure mt-4 text-[0.9375rem] leading-relaxed text-white/75">{nb(footer.about)}</p>
           <div className="mt-5 flex gap-3">
@@ -56,7 +56,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className="text-sm font-semibold tracking-wide text-white/60 uppercase">Liên hệ</p>
           <a href={contact.phoneHref} className="mt-4 flex items-center gap-2.5 font-display text-2xl font-semibold hover:text-white/85">
             <PhoneIcon width={22} height={22} />

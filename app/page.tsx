@@ -18,11 +18,11 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
-        {/* Màn hình đầu: banner ưu đãi + hero = đúng 1 màn hình (trừ header) */}
-        <div className="flex min-h-[calc(100svh-var(--header-h))] flex-col">
-          <PromoBanner />
+        {/* Màn hình đầu: hero = 1 màn hình (trừ header), từ 1680px giới hạn 44rem (thang rem đã phóng to) để màn hình lớn không bị hero quá cao */}
+        <div className="flex min-h-[calc(100svh-var(--header-h))] min-[1680px]:min-h-[min(calc(100svh-var(--header-h)),44rem)] flex-col">
           <Hero />
         </div>
+        <PromoBanner />
         <Services />
         <WhyRo />
         <Pricing />
