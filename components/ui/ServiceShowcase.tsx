@@ -25,6 +25,10 @@ type Props = {
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+/** Ảnh lớn desktop rộng ~46–48vw và cao hết section; màn hình dọc thì chiều cao quyết định (ảnh tỉ lệ 2:3) */
+const BIG_SIZES = "(min-width: 1024px) max(48vw, 67vh), 90vw";
+/** Ảnh hiển thị rất lớn nên nén nhẹ hơn mặc định (75) để giữ nét */
+const QUALITY = 90;
 const THUMBS = 4;
 const TWEEN_MS = 1100;
 /** Desktop: mép trái ảnh lớn là đường chéo chạy hết chiều cao — ở mép trên lùi vào CUT_X chiều ngang ảnh */
@@ -46,10 +50,10 @@ function ShowcaseImage({ item, alt, sizes, blur }: { item: ShowcaseItem; alt: st
     return (
       <>
         <Image src={item.image} alt="" aria-hidden fill sizes="10vw" className="scale-110 object-cover blur-xl" />
-        <Image src={item.image} alt={alt} fill placeholder={blur ? "blur" : "empty"} sizes={sizes} className="object-contain object-right" />
+        <Image src={item.image} alt={alt} fill placeholder={blur ? "blur" : "empty"} sizes={sizes} quality={QUALITY} className="object-contain object-right" />
       </>
     );
-  return <Image src={item.image} alt={alt} fill placeholder={blur ? "blur" : "empty"} sizes={sizes} className="object-cover object-[50%_30%]" />;
+  return <Image src={item.image} alt={alt} fill placeholder={blur ? "blur" : "empty"} sizes={sizes} quality={QUALITY} className="object-cover object-[50%_30%]" />;
 }
 
 /**
@@ -314,7 +318,7 @@ export default function ServiceShowcase({ header, items }: Props) {
                 className="absolute inset-0"
                 style={{ opacity: i === 0 ? 1 : 0 }}
               >
-                <ShowcaseImage item={it} alt={i === active ? it.alt : ""} blur sizes="(min-width: 1024px) 40vw, 90vw" />
+                <ShowcaseImage item={it} alt={i === active ? it.alt : ""} blur sizes={BIG_SIZES} />
               </div>
             ))}
           </div>
@@ -332,7 +336,7 @@ export default function ServiceShowcase({ header, items }: Props) {
                 aria-label={`Xem dịch vụ ${it.title}`}
                 className="pointer-events-auto absolute top-0 left-0 overflow-hidden bg-line ring-4 ring-white will-change-transform focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                <ShowcaseImage item={it} alt="" sizes="(min-width: 1024px) 40vw, 90vw" />
+                <ShowcaseImage item={it} alt="" sizes={BIG_SIZES} />
               </button>
             ))}
           </div>

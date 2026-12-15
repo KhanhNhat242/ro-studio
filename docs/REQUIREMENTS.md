@@ -120,8 +120,9 @@ Design tokens (giá trị khởi điểm — chỉnh lại theo màu thật khi 
 Quy tắc đặt màu [SUY RA — từ đo tương phản]:
 - **Đỏ (accent) chỉ đặt trên nền trắng hoặc kem.** Đỏ trên xanh rêu chỉ đạt 1.93:1. Nút đỏ bắt buộc nằm trên nền xanh (header, footer, section "Vì sao chọn Rô") phải có **viền trắng 2px**; giá đỏ luôn nằm trong thẻ/nhãn nền trắng.
 - Xanh rêu + đỏ là bảng màu Giáng sinh: hoạ tiết Noel (tuyết, thông, chuông, lấp lánh) **chỉ** nằm trong banner F-6, tự ẩn khi qua `endDate`.
+- Vàng đồng `--color-gold` `#8C6230` và chữ slab (`font-slab`, Roboto Slab) **chỉ** dùng trên vé (F-3 "Gói theo yêu cầu", F-6) theo mẫu khách gửi.
 - Font chữ viết tay chỉ cho cụm ngắn (kicker, chú thích ảnh); **giá, nút, tiêu đề dài luôn dùng font sans/display**.
-- Hướng phong cách: Conversion-Optimized (khung landing, không dùng đếm ngược/màu gây áp lực) · Flat + Soft UI (khối phẳng, bo góc 16px, bóng mềm) · Hero-Centric · Social Proof (16K+ thật, feedback mẫu có nhãn) · chồng thẻ cuộn cho "Vì sao chọn Rô" · vùng chạm ≥ 44px.
+- Hướng phong cách: Conversion-Optimized (khung landing, không dùng đếm ngược/màu gây áp lực) · Flat + Soft UI (khối phẳng, bo góc 16px, bóng mềm) · Hero-Centric · Social Proof (16K+ thật, feedback mẫu có nhãn) · carousel xếp chồng cho "Vì sao chọn Rô" · vùng chạm ≥ 44px.
 
 Font [SUY RA]: bắt buộc hỗ trợ subset **`vietnamese`**. Gợi ý: tiêu đề/điểm nhấn chữ viết tay hợp logo (vd. *Dancing Script* hoặc tương đương có dấu tiếng Việt), thân bài sans-serif dễ đọc (vd. *Be Vietnam Pro*).
 
@@ -154,6 +155,7 @@ Hành vi:
 - Mỗi thẻ: tên gói, giá (màu đỏ accent), danh sách quyền lợi đúng §4, nút "Đặt lịch gói này".
 - Desktop: các thẻ xếp cạnh nhau; mobile: cuộn ngang hoặc xếp dọc, vẫn so sánh được.
 - Tiêu đề section và tiêu đề "Gói theo yêu cầu" căn giữa; không có câu mô tả dưới tiêu đề.
+- 2 gói "Liên hệ" hiển thị dạng vé giống F-6, thẳng hàng, 2 cột bằng nhau (bồng bềnh, hover bay ra giữa màn hình); bấm vé → form đặt lịch, chọn sẵn gói.
 
 ### F-4. Gallery theo dịch vụ
 - Tab/lọc theo đúng **5 nhóm** phiếu ghi: **Bé / thôi nôi · Gia đình · Cá nhân · Bầu · Doanh nhân**.
@@ -161,6 +163,7 @@ Hành vi:
   - Tiêu đề và thanh tab căn giữa, không có câu mô tả. Khi cuộn trong gallery, thanh tab bám dính ngay dưới header (sticky); đổi tab khi đang cuộn sâu thì đưa đầu lưới ảnh về dưới thanh tab.
 - (Sinh nhật, phóng đại gia đình, Noel không có trong danh sách gallery của phiếu → có thể gộp vào nhóm gần nhất hoặc thêm nhóm khi có ảnh; ghi chú [SUY RA].)
 - Bấm ảnh mở lightbox (đã có class `.lightbox-fade` trong `globals.css`).
+- Mỗi tab hiện một cụm 8 ảnh; nút "Xem thêm ảnh" mở modal ảnh lớn (chung lightbox) bắt đầu từ ảnh kế tiếp (ảnh thứ 9), không mở thêm cụm trên trang.
 - Ảnh dùng `next/image`, lazy load, có `alt` tiếng Việt mô tả.
 
 ### F-5. Bản đồ 3 cơ sở
@@ -170,7 +173,7 @@ Hành vi:
 - Nhúng bản đồ phải lazy load (không làm chậm trang đầu).
 
 ### F-6. Banner ưu đãi theo mùa
-- Section ưu đãi riêng (`#uu-dai`) nằm **ngay dưới hero, trên Dịch vụ**: hai tấm thiệp (thẻ ưu đãi → form đặt lịch; thẻ liên hệ → Zalo), nhấp nhô nhẹ, hover trên desktop thì bay ra giữa màn hình. Nội dung lấy từ dữ liệu cấu hình để đổi theo mùa mà **không sửa component**.
+- Section ưu đãi riêng (`#uu-dai`) nằm **ngay dưới hero, trên Dịch vụ**: hai tấm vé (viền đậm, mép răng cưa, cuống xé có dấu tròn + mã vạch trang trí; vé ưu đãi → form đặt lịch; vé liên hệ → Zalo), bồng bềnh như trên mặt nước, hover trên desktop thì phóng nhẹ và bay ra chính giữa màn hình. Nội dung lấy từ dữ liệu cấu hình để đổi theo mùa mà **không sửa component**.
 - Mùa hiện tại: **Noel / cuối năm** (phiếu nhắc concept Noel; hôm nay 12/2026).
 - Nội dung ưu đãi cụ thể: [THIẾU] — không bịa mức giảm giá; dùng thông điệp chung (vd. "Concept Noel đã lên kệ — đặt lịch sớm để giữ khung giờ đẹp") cho tới khi sale cung cấp.
 - Có thời hạn hiển thị (startDate/endDate) trong dữ liệu.
@@ -191,10 +194,10 @@ Hành vi:
 ## 9. Cấu trúc trang đề xuất (one-page) [SUY RA]
 
 1. Header: logo, menu neo (Dịch vụ · Bảng giá · Thư viện ảnh · Cơ sở · Liên hệ), nút "Đặt lịch" (đỏ).
-2. Hero: ảnh gia đình lớn, USP #1, CTA "Đặt lịch ngay" + "Gọi 0985 329 226". Bố cục 3 vùng: ảnh + chữ (trái) · dải ảnh nghiêng 5 dịch vụ · khối trắng liệt kê 5 dịch vụ + giá từ 499K (phải).
+2. Hero: ảnh gia đình lớn, USP #1, CTA "Đặt lịch ngay" + "Gọi 0985 329 226". Bố cục kiểu thiệp, nền kem: ảnh tròn trong khung viền mảnh (trái; ảnh lướt nhẹ theo con trỏ chuột, khung đứng yên) · chữ căn giữa (phải; "gia đình & em bé" dùng chữ viết tay) · hoa lá nét mảnh trang trí.
 3. Ưu đãi theo mùa (F-6) — section riêng.
 4. Dịch vụ (5 nhóm §4) — carousel ảnh lớn + dải 4 ảnh nhỏ; desktop cuộn trong section để chuyển dịch vụ, mobile bấm ảnh nhỏ/nút.
-5. Vì sao chọn Rô (USP §5) — chồng thẻ cuộn (5 thẻ: USP #1 + 4 USP — gộp "file gốc" với "file resize", bỏ "Giá rõ ràng" vì đã có ở Bảng giá; mỗi thẻ một ảnh từ gallery của Rô).
+5. Vì sao chọn Rô (USP §5) — carousel xếp chồng hình quạt, ghim khi cuộn tới, cuộn trang thì chuyển lần lượt từng thẻ, kéo/bấm được (5 thẻ: USP #1 + 4 USP — gộp "file gốc" với "file resize", bỏ "Giá rõ ràng" vì đã có ở Bảng giá; mỗi thẻ một ảnh từ gallery của Rô).
 6. Bảng giá thẻ so sánh (F-3).
 7. Gallery theo dịch vụ (F-4).
 8. Feedback khách (F-7).
@@ -247,3 +250,14 @@ Quy ước lưu ảnh: `public/images/<nhóm>/<tên-không-dấu-gạch-ngang>.w
 | 2026-12-14 | Hero: chiều cao = 1 màn hình (trừ header); màn hình ≥1680px giới hạn 44rem — desktop lớn không còn hero quá cao | Dev |
 | 2026-12-14 | Header mobile: menu mở cao hết màn hình (dưới header), khoá cuộn trang khi mở. F-4: lightbox ảnh khoá cuộn trang (kể cả Safari iOS, `lib/scroll-lock.ts`). F-3: thẻ giá mobile vuốt ngang được cả khi chạm lên thẻ (thẻ chỉ nghiêng theo chuột, không nghiêng khi chạm). Footer mobile: "Khám phá" và "3 cơ sở" chung một hàng, 2 cột. F-3: thẻ "Gói theo yêu cầu" xếp dọc khi hẹp (tablet) để không vỡ chữ. F-1: thêm ô đồng ý liên hệ xác nhận lịch (bắt buộc) | Dev |
 | 2026-12-14 | Hero: hiệu ứng dải sáng lướt (ShinyText, chuyển từ React Bits) cho tiêu đề H1 và tiêu đề khối trắng "Đặt lịch chụp cho cả nhà"; màu theo token, tắt khi giảm chuyển động | Dev |
+| 2026-12-15 | F-4: nút "Xem thêm ảnh" mở modal ảnh lớn từ ảnh kế tiếp thay vì mở thêm cụm ảnh trên trang | Dev |
+| 2026-12-15 | Dịch vụ: xuất lại ảnh carousel từ ảnh gốc trong `library/` (cao 2048px thay vì 900px) để ảnh lớn không bị mờ | Dev |
+| 2026-12-15 | Hero: làm lại theo mẫu thiệp khách gửi (ảnh tròn + khung viền, chữ căn giữa, hoa lá nét mảnh); ảnh lướt theo chuột, khung đứng yên; bỏ dải ảnh nghiêng và khối danh sách 5 dịch vụ (đã có ở section Dịch vụ ngay bên dưới) | Dev |
+| 2026-12-15 | F-6: hai tấm thiệp đổi thành hai tấm vé theo mẫu khách gửi; hiệu ứng bồng bềnh trên mặt nước + gợn sóng nền; hover đưa vé ra chính giữa màn hình | Dev |
+| 2026-12-15 | F-3: 2 gói trong "Gói theo yêu cầu" đổi thành vé bồng bềnh cùng kiểu với F-6 | Dev |
+| 2026-12-15 | Hero: thêm hiệu ứng dải sáng lướt (ShinyText) cho đoạn mô tả | Dev |
+| 2026-12-15 | F-3, F-6: ruột vé làm lại sát mẫu (răng cưa rõ, góc khuyết lõm, chữ vàng đồng, đường kẻ suốt, chữ slab); 2 vé "Gói theo yêu cầu" xếp thẳng hàng 2 cột | Dev |
+| 2026-12-15 | §9: "Vì sao chọn Rô" đổi từ chồng thẻ cuộn sang carousel xếp chồng hình quạt theo mẫu khách gửi (chuyển từ 21st.dev carousel-07); thêm dependency `motion` theo yêu cầu khách | Dev |
+| 2026-12-15 | §9: "Vì sao chọn Rô" — cuộn trang trong section thì carousel chuyển sang thẻ kế tiếp (ghim section tới hết 5 thẻ) | Dev |
+| 2026-12-15 | §9: "Vì sao chọn Rô" — bỏ câu mô tả dưới tiêu đề; carousel theo cuộn chạy cả trên màn hình thấp (từ 512px) | Dev |
+| 2026-12-15 | §9: "Vì sao chọn Rô" — bỏ nhãn góc trên bên phải của các thẻ | Dev |

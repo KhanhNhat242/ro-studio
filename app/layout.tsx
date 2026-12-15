@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Dancing_Script, Playfair_Display } from "next/font/google";
+import { Be_Vietnam_Pro, Dancing_Script, Playfair_Display, Roboto_Slab } from "next/font/google";
 import "./globals.css";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { Suspense } from "react";
@@ -23,6 +23,14 @@ const hand = Dancing_Script({
   variable: "--font-hand",
   subsets: ["latin", "vietnamese"],
   display: "swap",
+});
+
+/** Chữ slab trên vé (Ticket) */
+const slab = Roboto_Slab({
+  variable: "--font-ticket",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+  preload: false,
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -49,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${body.variable} ${heading.variable} ${hand.variable} h-full antialiased`}>
+    <html lang="vi" className={`${body.variable} ${heading.variable} ${hand.variable} ${slab.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Suspense fallback={null}>
           <AntdRegistry>{children}</AntdRegistry>

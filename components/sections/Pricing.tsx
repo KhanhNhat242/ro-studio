@@ -1,16 +1,39 @@
 import BookButton from "@/components/ui/BookButton";
+import FloatingTickets from "@/components/ui/FloatingTickets";
 import ReflectiveCard from "@/components/ui/ReflectiveCard";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
+import Ticket, { ticketLink } from "@/components/ui/Ticket";
+import { ArrowRightIcon, CheckIcon, ShirtIcon, SparkleIcon } from "@/components/ui/Icons";
 import {
-  commonBenefits,
+  contact,
   featuredBadge,
   packages,
   pricingSection,
+  type Package,
 } from "@/lib/site-data";
 import { nb } from "@/lib/text";
 
-/** Bảng giá thẻ so sánh (F-3): 3 gói có giá + dải gói "Liên hệ" + quyền lợi chung */
+/** Gói chưa có giá dạng vé: cả vé là liên kết → form đặt lịch, chọn sẵn gói */
+function extraTicket(p: Package, Icon: typeof ShirtIcon) {
+  const { priceLabel, ...text } = pricingSection.extrasTicket;
+  return (
+    <BookButton key={p.id} packageId={p.id} ariaLabel={`${pricingSection.contactCta}: ${p.name}`} className={`${ticketLink} focus-visible:outline-accent`}>
+      <Ticket
+        id={`ve-${p.id}`}
+        {...text}
+        title={p.ticketTitle ?? p.shortName}
+        info={[priceLabel, pricingSection.contactPrice]}
+        priceInfo
+        foot={["", p.benefits.join(", "), ""]}
+        mid={<Icon />}
+        code={contact.phoneDisplay}
+        as="h4"
+      />
+    </BookButton>
+  );
+}
+
+/** Bảng giá (F-3): 3 gói có giá dạng thẻ so sánh + 2 gói "Liên hệ" dạng vé bồng bềnh */
 export default function Pricing() {
   const priced = packages.filter((p) => p.price);
   const extras = packages.filter((p) => !p.price);
@@ -19,7 +42,7 @@ export default function Pricing() {
     <section
       id="bang-gia"
       aria-labelledby="bang-gia-title"
-      className="bg-surface py-18 lg:py-28"
+      className="overflow-x-clip bg-surface py-18 lg:py-28"
     >
       <div className="container-x">
         <SectionHeading id="bang-gia-title" title={pricingSection.title} align="center" />
@@ -107,37 +130,16 @@ export default function Pricing() {
         </ul>
 
         {/* Gói theo yêu cầu (chưa có giá) */}
-        <div className="mt-10 lg:mt-12" data-reveal="up">
-          <h3 className="mb-4 text-center font-display text-xl font-semibold text-ink lg:text-2xl">
+        <div className="mt-14 lg:mt-20" data-reveal="up">
+          <h3 className="mb-10 text-center font-display text-xl font-semibold text-ink lg:mb-16 lg:text-2xl">
             {pricingSection.extrasTitle}
           </h3>
-          <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-7">
-            {extras.map((p) => (
-              <li
-                key={p.id}
-                className="flex flex-col gap-4 rounded-card border border-line bg-cream p-5 sm:flex-row sm:items-center sm:justify-between md:flex-col md:items-start xl:flex-row xl:items-center lg:p-6"
-              >
-                <div className="min-w-0">
-                  <p className="font-semibold text-ink">{nb(p.name)}</p>
-                  <p className="mt-1 text-sm text-muted">
-                    {nb(p.benefits.join(", "))}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-4">
-                  <span className="font-display text-xl font-semibold text-accent">
-                    {pricingSection.contactPrice}
-                  </span>
-                  <BookButton
-                    packageId={p.id}
-                    ariaLabel={`${pricingSection.contactCta}: ${p.name}`}
-                    className="inline-flex h-11 items-center rounded-full border-2 border-accent px-4 text-sm font-semibold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white"
-                  >
-                    {pricingSection.contactCta}
-                  </BookButton>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <FloatingTickets
+            id="goi-yeu-cau"
+            tone="light"
+            layout="columns"
+            tickets={[extraTicket(extras[0], ShirtIcon), extraTicket(extras[1], SparkleIcon)]}
+          />
         </div>
 
       </div>

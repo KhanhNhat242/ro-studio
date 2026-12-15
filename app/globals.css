@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+/* pin: section được ghim để cuộn trang chuyển thẻ (StackedCarousel) — cho phép chuyển động và màn hình cao từ 512px */
+@custom-variant pin (@media (prefers-reduced-motion: no-preference) and (min-height: 32rem));
+
 /* =====================================================================
    Design tokens — docs/REQUIREMENTS.md §6
    Không hard-code mã màu trong component: dùng các class bg-brand, text-accent...
@@ -19,6 +22,8 @@
   --color-muted: #59625c;
   /* Viền ô nhập form: xanh rêu pha trắng, tương phản ~3.7:1 trên nền trắng (WCAG 1.4.11 ≥ 3:1) */
   --color-field: color-mix(in srgb, var(--color-brand) 65%, white);
+  /* Vàng đồng: chỉ dùng cho chữ và đường kẻ trên vé (Ticket) — tương phản ≥ 4.5:1 trên nền kem */
+  --color-gold: #8c6230;
   /* Màu thương hiệu bên thứ ba cho nút liên hệ */
   --color-zalo: #0068ff;
   --color-messenger: #0084ff;
@@ -39,8 +44,6 @@
   :root {
     --gutter: 2.5rem;
     --header-h: 4.5rem;
-    /* Hero: khối trắng bên phải ~30% chiều ngang desktop */
-    --hero-panel: max(17rem, 30vw);
   }
 }
 
@@ -61,12 +64,14 @@
   --color-ink: var(--color-ink);
   --color-muted: var(--color-muted);
   --color-field: var(--color-field);
+  --color-gold: var(--color-gold);
   --color-zalo: var(--color-zalo);
   --color-messenger: var(--color-messenger);
 
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
   --font-script: var(--font-hand);
+  --font-slab: var(--font-ticket);
 
   --radius-card: var(--radius-card);
 }
@@ -367,23 +372,146 @@ body {
     animation: none;
   }
 }
-/* Hero: dải ảnh tự cuộn từ trên xuống (2 bản giống nhau nối tiếp → lặp liền mạch); hover thì dừng */
-@keyframes strip-down {
-  from {
-    transform: translateY(-50%);
+/* Vé (components/ui/Ticket.tsx) — ruột vé: răng cưa hai mép (bite/pitch), bốn góc khuyết lõm (corner),
+   khuyết tròn ở hai đầu vạch xé (notch). Vạch xé cách mép đáy (vé dọc) / mép phải (vé ngang) một cuống (stub). */
+.ticket {
+  --stub: 9rem;
+  --bite: 0.28rem;
+  --pitch: 0.82rem;
+  --corner: 0.6rem;
+  --notch: 0.85rem;
+}
+
+.ticket-paper {
+  --tear: calc(100% - var(--stub));
+  --notches:
+    radial-gradient(circle var(--notch) at 0 var(--tear), transparent 96%, black),
+    radial-gradient(circle var(--notch) at 100% var(--tear), transparent 96%, black);
+  mask:
+    var(--notches),
+    radial-gradient(circle var(--corner) at 0 0, transparent 94%, black),
+    radial-gradient(circle var(--corner) at 100% 0, transparent 94%, black),
+    radial-gradient(circle var(--corner) at 0 100%, transparent 94%, black),
+    radial-gradient(circle var(--corner) at 100% 100%, transparent 94%, black),
+    radial-gradient(circle var(--bite) at 0 50%, transparent 92%, black) left / 51% var(--pitch) no-repeat round,
+    radial-gradient(circle var(--bite) at 100% 50%, transparent 92%, black) right / 51% var(--pitch) no-repeat round;
+  /* 2 lớp răng cưa (trái + phải) cộng lại, các lớp khuyết còn lại giao nhau */
+  mask-composite: intersect, intersect, intersect, intersect, intersect, intersect, add, add;
+}
+
+.ticket-stub {
+  height: var(--stub);
+}
+
+@container (min-width: 32rem) {
+  .ticket {
+    --stub: 22.9cqw;
+    --bite: 0.88cqw;
+    --pitch: 2.45cqw;
+    --corner: 1.7cqw;
+    --notch: 2.9cqw;
   }
 
+  .ticket-paper {
+    --notches:
+      radial-gradient(circle var(--notch) at var(--tear) 0, transparent 96%, black),
+      radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 96%, black);
+  }
+
+  .ticket-stub {
+    width: var(--stub);
+    height: auto;
+  }
+}
+
+/* Bồng bềnh trên mặt nước: nhô lên, dạt ngang và nghiêng lệch pha nhau. --bob là biên độ (chuyển mượt khi vé bay ra giữa) */
+@property --bob {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --bob-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --bob-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --bob-r {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Animate biến số thay vì transform: Chrome không cập nhật --bob cho animation transform đang chạy trên compositor */
+@keyframes water-bob {
+  0%,
+  100% {
+    --bob-x: 0;
+    --bob-y: 9;
+    --bob-r: -1.1;
+  }
+
+  25% {
+    --bob-x: 7;
+    --bob-y: -3;
+    --bob-r: 0.7;
+  }
+
+  50% {
+    --bob-x: 2;
+    --bob-y: -11;
+    --bob-r: 1.3;
+  }
+
+  75% {
+    --bob-x: -7;
+    --bob-y: -1;
+    --bob-r: -0.5;
+  }
+}
+
+.water-bob {
+  transform: translate(calc(var(--bob) * var(--bob-x) * 1px), calc(var(--bob) * var(--bob-y) * 1px))
+    rotate(calc(var(--bob) * var(--bob-r) * var(--bob-tilt, 1) * 1deg));
+  will-change: transform;
+  animation: water-bob 6.5s ease-in-out infinite;
+  transition: --bob 0.7s ease;
+}
+
+/* Bóng dưới vé: co lại, nhạt đi khi vé nhô lên (cùng nhịp với water-bob) */
+@keyframes water-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleX(0.9);
+    opacity: 0.55;
+  }
+}
+
+.water-shadow {
+  animation: water-shadow 6.5s ease-in-out infinite;
+}
+
+/* Gợn sóng nền: dịch đúng một chu kỳ sóng để lặp liền mạch */
+@keyframes water-drift {
   to {
-    transform: translateY(0);
+    transform: translateX(-240px);
   }
 }
 
-.strip-down {
-  animation: strip-down 45s linear infinite;
-}
-
-.strip-pause:hover .strip-down {
-  animation-play-state: paused;
+.water-drift {
+  animation: water-drift 14s linear infinite;
 }
 
 /* Hero: xuất hiện nhẹ nhàng ngay khi tải trang (thuần CSS, không chờ JS) */
@@ -410,7 +538,9 @@ body {
   }
 
   .hero-in,
-  .strip-down {
+  .water-bob,
+  .water-shadow,
+  .water-drift {
     animation: none;
   }
 }

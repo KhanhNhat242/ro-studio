@@ -99,6 +99,8 @@ export type Package = {
   price: string | null;
   priceFull: string | null;
   benefits: string[];
+  /** Gói chưa có giá hiển thị dạng vé: tên ngắn gọn trên vé */
+  ticketTitle?: string;
   featured?: boolean;
 };
 
@@ -136,6 +138,7 @@ export const packages: Package[] = [
     price: null,
     priceFull: null,
     benefits: ["Trang phục tone-sur-tone cả nhà"],
+    ticketTitle: "Phóng đại gia đình",
   },
   {
     id: "khac",
@@ -144,6 +147,7 @@ export const packages: Package[] = [
     price: null,
     priceFull: null,
     benefits: ["Concept theo mùa (Noel)"],
+    ticketTitle: "Sinh nhật, bầu, doanh\u00a0nhân\u00a0&\u00a0Noel",
   },
 ];
 
@@ -156,6 +160,24 @@ export const commonBenefits = [
   "Hỗ trợ trang phục cả nhà",
   "Ekip hướng dẫn tạo dáng",
 ];
+
+/* ------------------------------------------------------------------ */
+/* Vé (components/ui/Ticket.tsx)                                       */
+/* ------------------------------------------------------------------ */
+
+export type TicketContent = {
+  /** Chữ dọc ở cuống trái */
+  side: string;
+  caption: string;
+  title: string;
+  /** Hai vế của dòng giữa, ngăn bởi ô "&" hoặc icon */
+  info: [string, string];
+  /** Dòng đáy: trái · giữa (đậm) · phải; để "" nếu không dùng */
+  foot: [string, string, string];
+  /** Chữ chạy vòng tròn và chữ giữa dấu ở cuống phải */
+  sealRing: string;
+  sealText: [string, string];
+};
 
 /* ------------------------------------------------------------------ */
 /* Banner ưu đãi theo mùa (F-6)                                         */
@@ -172,11 +194,27 @@ export const seasonalPromo = {
   cta: "Giữ lịch ngay",
   /** Section ưu đãi riêng (giữa hero và Dịch vụ) */
   sectionTitle: "Mùa Noel ở Rô Studio",
-  /** Thẻ thứ 2: liên hệ giữ lịch */
-  contactTitle: "Giữ lịch chụp",
-  contactLead: "Nhắn Zalo hoặc gọi Rô",
+  /** Vé 1 → form đặt lịch */
+  ticket: {
+    side: "Rô Studio xin mời",
+    caption: "Mời cả nhà đến với",
+    title: "Concept Noel",
+    info: ["Phông Noel", "Trang phục"],
+    foot: ["Cùng Rô", "Đặt lịch sớm", "Giữ giờ đẹp"],
+    sealRing: "MÙA NOEL Ở RÔ STUDIO • CHO BÉ VÀ CẢ NHÀ •",
+    sealText: ["Giữ", "lịch"],
+  } satisfies TicketContent,
+  /** Vé 2 → nhắn Zalo */
+  contactTicket: {
+    side: "Rô Studio xin chào",
+    caption: "Nhắn Zalo hoặc gọi Rô",
+    title: "Giữ lịch chụp",
+    info: ["Hotline", "Zalo"],
+    foot: [`${contact.followers} theo dõi`, contact.phoneDisplay, "3 cơ sở"],
+    sealRing: "RÔ TƯ VẤN CHỌN NGÀY • GỌI HOẶC NHẮN ZALO •",
+    sealText: ["Nhắn", "Zalo"],
+  } satisfies TicketContent,
   contactAria: "Nhắn Zalo Rô Studio để giữ lịch chụp concept Noel",
-  areas: "3 cơ sở Đà Nẵng – Quảng Nam",
 };
 
 /* ------------------------------------------------------------------ */
@@ -190,11 +228,6 @@ export const hero = {
   lead: "Trang phục tone-sur-tone cho cả nhà, ekip hướng dẫn tạo dáng và gói chụp rõ ràng từ 499K – Rô lưu giữ khoảnh khắc ấm áp nhất của gia đình bạn.",
   followersBadge: "người theo dõi trên Facebook",
   primaryCta: "Đặt lịch ngay",
-  /** Khối trắng bên phải hero: tiêu đề lớn + danh sách 5 dịch vụ (lấy từ `services`) */
-  panelTitle: "Đặt lịch chụp cho cả nhà",
-  panelPricePrefix: "Gói chụp từ",
-  panelPrice: "499K",
-  panelCta: "Xem bảng giá",
   image: heroFamily,
   imageAlt: "Gia đình bốn người mặc áo dài kem tone-sur-tone, hai bé cầm bao lì xì bên cành đào tại Rô Studio",
 };
@@ -263,25 +296,20 @@ export const services: {
 
 export const whySection = {
   title: "Vì sao bố mẹ chọn Rô Studio",
-  lead: "Rô chuẩn bị sẵn mọi thứ để buổi chụp của cả nhà nhẹ nhàng, vui vẻ và có ảnh đẹp mang về.",
   image: uspPhoto,
   imageAlt: "Đại gia đình áo dài kem quây quần bên mâm ngũ quả, lá dong trên chiếu đỏ",
-  /** Thẻ đầu tiên của chồng thẻ = USP #1 [PHIẾU] */
+  /** Thẻ đầu tiên của carousel = USP #1 [PHIẾU] */
   headline: hero.title,
-  /** Nhãn ngắn của thẻ USP #1 trong danh sách điều hướng bên trái */
-  headlineShort: "Phim trường gia đình & em bé",
   headlineLead: "Bối cảnh gia đình, em bé, thôi nôi đã dựng sẵn – cả nhà chỉ cần đến và lên hình.",
   cta: "Đặt lịch ngay",
 };
 
-export type UspIcon = "pin" | "tag" | "infinity" | "image" | "shirt" | "camera";
-
-/** 4 USP = 4 thẻ sau USP #1 trong chồng thẻ cuộn (gộp "file gốc" + "file resize"; "Giá rõ ràng" đã có ở Bảng giá). Ảnh lấy từ gallery của Rô (cùng alt) */
-export const usps: { icon: UspIcon; title: string; desc: string; image: StaticImageData; alt: string }[] = [
-  { icon: "pin", title: "3 cơ sở gần nhà", desc: "2 cơ sở Đà Nẵng, 1 cơ sở Quảng Nam – bố mẹ chọn nơi gần nhà nhất.", image: gd01, alt: "Gia đình 4 người áo dài kem bên cành đào" },
-  { icon: "infinity", title: "Không giới hạn file gốc", desc: "Chụp bao nhiêu nhận bấy nhiêu file gốc, kèm toàn bộ file resize gọn nhẹ tiện đăng mạng xã hội và lưu giữ lâu dài.", image: gd03, alt: "Đại gia đình áo dài đỏ trên phông xanh rêu" },
-  { icon: "shirt", title: "Trang phục cho cả nhà", desc: "Vest, váy, giày, phụ kiện đều có sẵn – cả nhà chỉ cần đến và lên hình.", image: be01, alt: "Bé trai mặc yếm kaki ngồi trên bậc gỗ phông cây xanh" },
-  { icon: "camera", title: "Ekip hướng dẫn tạo dáng", desc: "Không quen đứng trước ống kính? Ekip Rô hướng dẫn từng tư thế tự nhiên cho cả nhà.", image: gd04, alt: "Mẹ váy trắng nắm tay con gái váy công chúa" },
+/** 4 USP = 4 thẻ sau USP #1 trong carousel (gộp "file gốc" + "file resize"; "Giá rõ ràng" đã có ở Bảng giá). Ảnh lấy từ gallery của Rô (cùng alt) */
+export const usps: { title: string; desc: string; image: StaticImageData; alt: string }[] = [
+  { title: "3 cơ sở gần nhà", desc: "2 cơ sở Đà Nẵng, 1 cơ sở Quảng Nam – bố mẹ chọn nơi gần nhà nhất.", image: gd01, alt: "Gia đình 4 người áo dài kem bên cành đào" },
+  { title: "Không giới hạn file gốc", desc: "Chụp bao nhiêu nhận bấy nhiêu file gốc, kèm toàn bộ file resize gọn nhẹ tiện đăng mạng xã hội và lưu giữ lâu dài.", image: gd03, alt: "Đại gia đình áo dài đỏ trên phông xanh rêu" },
+  { title: "Trang phục cho cả nhà", desc: "Vest, váy, giày, phụ kiện đều có sẵn – cả nhà chỉ cần đến và lên hình.", image: be01, alt: "Bé trai mặc yếm kaki ngồi trên bậc gỗ phông cây xanh" },
+  { title: "Ekip hướng dẫn tạo dáng", desc: "Không quen đứng trước ống kính? Ekip Rô hướng dẫn từng tư thế tự nhiên cho cả nhà.", image: gd04, alt: "Mẹ váy trắng nắm tay con gái váy công chúa" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -295,6 +323,14 @@ export const pricingSection = {
   contactPrice: "Liên hệ",
   commonTitle: "Mọi gói đều được",
   extrasTitle: "Gói theo yêu cầu",
+  /** Phần chữ chung trên vé "Gói theo yêu cầu" */
+  extrasTicket: {
+    side: "Gói theo yêu cầu",
+    caption: "Chụp ảnh",
+    priceLabel: "Giá gói",
+    sealRing: "RÔ STUDIO • CHỤP ẢNH GIA ĐÌNH & EM BÉ •",
+    sealText: ["Nhận", "tư vấn"] as [string, string],
+  },
 };
 
 /* ------------------------------------------------------------------ */

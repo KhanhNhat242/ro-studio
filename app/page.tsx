@@ -24,8 +24,8 @@ export default function Home() {
         </div>
         <PromoBanner />
         <Services />
-        <WhyRo />
         <Pricing />
+        <WhyRo />
         <Gallery />
         <Testimonials />
         <BookingForm />

@@ -3,42 +3,42 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageIcon, ZaloIcon } from "@/components/ui/Icons";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageIcon, ZaloIcon } from "@/components/ui/Icons";
 import { contact, galleryGroups, gallerySection, type GalleryGroupId, type GalleryImage } from "@/lib/site-data";
 import { lockScroll } from "@/lib/scroll-lock";
 import { nb } from "@/lib/text";
 
-/** Số ảnh mỗi cụm moodboard: 5 cột lần lượt 1 · 2 · 2 · 2 · 1 ảnh */
+/** Số ảnh hiện trên trang (một cụm moodboard): 5 cột lần lượt 1 · 2 · 2 · 2 · 1 ảnh */
 const CLUSTER = 8;
 const PATTERN = [1, 2, 2, 2, 1];
-/** Độ rộng tương đối + độ lệch dọc của từng cột (cụm lẻ lật ngược độ lệch để không lặp lại) */
+/** Độ rộng tương đối + độ lệch dọc của từng cột */
 const COLS = [
-  { grow: "grow-[1.15]", shift: ["md:-mt-16", "md:mt-20"] },
-  { grow: "grow-[0.95]", shift: ["md:mt-24", "md:-mt-10"] },
-  { grow: "grow", shift: ["md:-mt-6", "md:mt-12"] },
-  { grow: "grow-[0.95]", shift: ["md:-mt-20", "md:mt-6"] },
-  { grow: "grow-[1.25]", shift: ["md:mt-16", "md:-mt-14"] },
+  { grow: "grow-[1.15]", shift: "md:-mt-16" },
+  { grow: "grow-[0.95]", shift: "md:mt-24" },
+  { grow: "grow", shift: "md:-mt-6" },
+  { grow: "grow-[0.95]", shift: "md:-mt-20" },
+  { grow: "grow-[1.25]", shift: "md:mt-16" },
 ];
 
 /**
  * Một cụm ảnh kiểu moodboard: các cột cao thấp khác nhau, căn giữa theo chiều dọc và lệch nhẹ lên/xuống.
  * Ảnh giữ đúng tỉ lệ gốc (dọc/ngang). Mobile: chảy thành 2 cột masonry.
  */
-function Cluster({ images, index, offset, onOpen }: { images: GalleryImage[]; index: number; offset: number; onOpen: (i: number) => void }) {
-  // Chia ảnh vào cột theo PATTERN; cụm cuối thiếu ảnh thì bỏ cột rỗng
+function Cluster({ images, onOpen }: { images: GalleryImage[]; onOpen: (i: number) => void }) {
+  // Chia ảnh vào cột theo PATTERN; nhóm thiếu ảnh thì bỏ cột rỗng
   const cols: { img: GalleryImage; i: number }[][] = [];
   let k = 0;
   for (const size of PATTERN) {
     if (k >= images.length) break;
-    cols.push(images.slice(k, k + size).map((img, j) => ({ img, i: offset + k + j })));
+    cols.push(images.slice(k, k + size).map((img, j) => ({ img, i: k + j })));
     k += size;
   }
   return (
-    <div className={`columns-2 gap-3 sm:gap-4 md:flex md:items-center md:justify-center md:gap-4 md:py-16 lg:gap-5 ${index > 0 ? "mt-3 sm:mt-4 md:mt-0" : ""}`}>
+    <div className="columns-2 gap-3 sm:gap-4 md:flex md:items-center md:justify-center md:gap-4 md:py-16 lg:gap-5">
       {cols.map((col, c) => (
         <div
           key={c}
-          className={`contents md:flex md:min-w-0 md:basis-0 md:flex-col md:gap-4 lg:gap-5 ${COLS[c].grow} ${COLS[c].shift[index % 2]} ${cols.length < 3 ? "md:max-w-[18rem]" : ""}`}
+          className={`contents md:flex md:min-w-0 md:basis-0 md:flex-col md:gap-4 lg:gap-5 ${COLS[c].grow} ${COLS[c].shift} ${cols.length < 3 ? "md:max-w-[18rem]" : ""}`}
         >
           {col.map(({ img, i }) => (
             <button
@@ -64,7 +64,7 @@ function Cluster({ images, index, offset, onOpen }: { images: GalleryImage[]; in
   );
 }
 
-/** Gallery theo dịch vụ (F-4): 5 tab lọc + cụm ảnh moodboard (8 ảnh/cụm, "Xem thêm" mở cụm tiếp) + lightbox */
+/** Gallery theo dịch vụ (F-4): 5 tab lọc + cụm 8 ảnh moodboard + lightbox ("Xem thêm" mở lightbox từ ảnh kế tiếp) */
 export default function Gallery() {
   const [active, setActive] = useState<GalleryGroupId>(galleryGroups[0].id);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -72,9 +72,6 @@ export default function Gallery() {
   const group = galleryGroups.find((g) => g.id === active)!;
   const images = group.images;
   const sparse = images.length < 4;
-  // Số ảnh đang hiện của từng nhóm (mỗi lần "Xem thêm" mở thêm một cụm)
-  const [shown, setShown] = useState<Partial<Record<GalleryGroupId, number>>>({});
-  const visible = Math.min(shown[active] ?? CLUSTER, images.length);
 
   const close = useCallback(() => setLightbox(null), []);
   const step = useCallback(
@@ -189,25 +186,18 @@ export default function Gallery() {
             </div>
           ) : (
             <>
-              {Array.from({ length: Math.ceil(visible / CLUSTER) }, (_, c) => (
-                <Cluster
-                  key={c}
-                  index={c}
-                  images={images.slice(c * CLUSTER, Math.min((c + 1) * CLUSTER, visible))}
-                  offset={c * CLUSTER}
-                  onOpen={setLightbox}
-                />
-              ))}
-              {visible < images.length && (
+              <Cluster images={images.slice(0, CLUSTER)} onOpen={setLightbox} />
+              {images.length > CLUSTER && (
                 <div className="mt-8 flex justify-center lg:mt-10">
                   <button
                     type="button"
-                    onClick={() => setShown((n) => ({ ...n, [active]: visible + CLUSTER }))}
+                    aria-haspopup="dialog"
+                    onClick={() => setLightbox(CLUSTER)}
                     className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-brand px-6 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
                   >
                     {gallerySection.more}
-                    <span className="font-medium opacity-70">+{images.length - visible}</span>
-                    <ChevronDownIcon width={16} height={16} />
+                    <span className="font-medium opacity-70">+{images.length - CLUSTER}</span>
+                    <ChevronRightIcon width={16} height={16} />
                   </button>
                 </div>
               )}
